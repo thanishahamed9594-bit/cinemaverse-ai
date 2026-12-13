@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMAVERSE AI - Character Studio</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 20px;
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 20px 0;
+}
+
+h1 { color: #b58aff; }
+
+.container {
+  max-width: 650px;
+  margin: auto;
+  background: #191625;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid #493361;
+}
+
+label {
+  display: block;
+  margin-top: 17px;
+  color: #d9c8ff;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border-radius: 9px;
+  border: 1px solid #493361;
+  background: #0b0a13;
+  color: white;
+  font-size: 16px;
+}
+
+textarea { min-height: 90px; }
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 10px;
+  background: #914ce5;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.result {
+  margin-top: 25px;
+  padding: 18px;
+  background: #0d0b16;
+  border-radius: 12px;
+  display: none;
+  overflow-wrap: anywhere;
+}
+
+.result p { color: #c9bedb; }
+
+a { color: #c5a3ff; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎬 CINEMAVERSE AI</h1>
+<p>YOUR CHARACTER CREATION STUDIO</p>
+</header>
+
+<div class="container">
+
+<h2>🦸 Create Your Movie Hero</h2>
+
+<label>Character Name</label>
+<input id="name" placeholder="Example: Alexander">
+
+<label>Character Type</label>
+<select id="type">
+<option>Male Hero</option>
+<option>Female Heroine</option>
+<option>Villain</option>
+<option>Supporting Character</option>
+</select>
+
+<label>Age</label>
+<select id="age">
+<option>Young Adult</option>
+<option>Adult</option>
+<option>Mature Adult</option>
+<option>Senior</option>
+</select>
+
+<label>Face Appearance</label>
+<textarea id="face"
+placeholder="Realistic face, expressive eyes, natural skin texture..."></textarea>
+
+<label>Hairstyle</label>
+<input id="hair" placeholder="Example: Short black hair">
+
+<label>Costume</label>
+<textarea id="costume"
+placeholder="Describe the character's clothing or superhero costume..."></textarea>
+
+<label>Personality</label>
+<select id="personality">
+<option>Brave and fearless</option>
+<option>Intelligent and strategic</option>
+<option>Mysterious and powerful</option>
+<option>Kind and compassionate</option>
+<option>Dark and dangerous</option>
+</select>
+
+<label>Movie Genre</label>
+<select id="genre">
+<option>Hollywood Action</option>
+<option>Fantasy</option>
+<option>Science Fiction</option>
+<option>Romance</option>
+<option>Adventure</option>
+<option>Horror</option>
+</select>
+
+<button onclick="createCharacter()">
+CREATE CHARACTER PROFILE
+</button>
+
+<div class="result" id="result">
+<h2>✨ Your Character</h2>
+<div id="output"></div>
+<button onclick="downloadCharacter()">
+DOWNLOAD CHARACTER PROFILE
+</button>
+<button onclick="copyCharacter()">
+COPY CHARACTER DESCRIPTION
+</button>
+</div>
+
+</div>
+
+<script>
+let characterDescription = "";
+
+function createCharacter() {
+  const name = document.getElementById("name").value.trim();
+  const type = document.getElementById("type").value;
+  const age = document.getElementById("age").value;
+  const face = document.getElementById("face").value;
+  const hair = document.getElementById("hair").value;
+  const costume = document.getElementById("costume").value;
+  const personality = document.getElementById("personality").value;
+  const genre = document.getElementById("genre").value;
+
+  if (!name) {
+    alert("Please enter your character name.");
+    return;
+  }
+
+  characterDescription =
+    "Name: " + name +
+    "\nType: " + type +
+    "\nAge: " + age +
+    "\nFace: " + face +
+    "\nHair: " + hair +
+    "\nCostume: " + costume +
+    "\nPersonality: " + personality +
+    "\nGenre: " + genre +
+    "\n\nVisual prompt: Photorealistic original fictional movie character, " +
+    type + ", " + age + ", " + face +
+    ", " + hair + ", wearing " + costume +
+    ", personality " + personality +
+    ", cinematic " + genre +
+    " movie lighting, natural skin texture, detailed facial features.";
+
+  document.getElementById("output").innerHTML =
+    "<p><strong>" + escapeHTML(name) + "</strong></p>" +
+    "<p>Your character profile has been created!</p>" +
+    "<p>Download or copy the visual prompt to use with a compatible AI image generator.</p>";
+
+  document.getElementById("result").style.display = "block";
+}
+
+function escapeHTML(value) {
+  return value.replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+function downloadCharacter() {
+  const blob = new Blob([characterDescription], {
+    type: "text/plain"
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "cinemaverse-character.txt";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function copyCharacter() {
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(characterDescription)
+      .then(() => alert("Character description copied!"))
+      .catch(() => alert("Please use the download button instead."));
+  }
+}
+</script>
+
+</body>
+</html>
