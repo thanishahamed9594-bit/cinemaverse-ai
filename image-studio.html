@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CINEMAVERSE AI - Image Studio</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;
+ background:#090910;color:white;
+ font-family:Arial,sans-serif
+}
+header{text-align:center;padding:20px}
+h1{color:#bb91ff}
+.panel{
+ max-width:650px;margin:auto;
+ padding:22px;background:#191625;
+ border:1px solid #493361;
+ border-radius:18px
+}
+label{display:block;margin-top:17px;color:#d6c5ff}
+input,select,textarea{
+ width:100%;padding:13px;margin-top:8px;
+ background:#0b0a13;color:white;
+ border:1px solid #493361;
+ border-radius:9px;font-size:16px
+}
+textarea{min-height:100px}
+button{
+ width:100%;padding:15px;margin-top:18px;
+ border:0;border-radius:10px;
+ background:#914ce5;color:white;
+ font-size:16px;font-weight:bold
+}
+.preview{
+ margin-top:20px;text-align:center;
+ border:1px dashed #76549e;
+ padding:15px;border-radius:12px
+}
+.preview img{max-width:100%;max-height:350px}
+#result{
+ display:none;margin-top:20px;
+ padding:15px;background:#0b0a13;
+ border-radius:10px;overflow-wrap:anywhere
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎬 CINEMAVERSE AI</h1>
+<p>AI CINEMATIC IMAGE STUDIO</p>
+</header>
+
+<div class="panel">
+<h2>✨ Create Your Movie Character</h2>
+
+<label>Character Name</label>
+<input id="name" placeholder="Enter hero name">
+
+<label>Character Type</label>
+<select id="type">
+<option>Male superhero</option>
+<option>Female superhero</option>
+<option>Movie villain</option>
+<option>Fantasy warrior</option>
+<option>Supporting actor</option>
+</select>
+
+<label>Appearance</label>
+<textarea id="appearance"
+placeholder="Realistic face, expressive eyes, natural skin texture..."></textarea>
+
+<label>Costume</label>
+<input id="costume" placeholder="Futuristic black and gold armor">
+
+<label>Background</label>
+<select id="background">
+<option>Hollywood cinematic city</option>
+<option>Ancient kingdom</option>
+<option>Futuristic city</option>
+<option>Dark forest</option>
+<option>Space universe</option>
+</select>
+
+<label>Visual style</label>
+<select id="style">
+<option>Photorealistic cinematic</option>
+<option>Epic Hollywood movie poster</option>
+<option>Natural realistic portrait</option>
+<option>Fantasy film realism</option>
+</select>
+
+<label>Upload reference image (optional)</label>
+<input id="upload" type="file" accept="image/*">
+
+<div class="preview" id="preview">
+Reference image preview will appear here.
+</div>
+
+<button onclick="generatePrompt()">
+CREATE CINEMATIC IMAGE PROMPT
+</button>
+
+<div id="result">
+<h3>YOUR IMAGE PROMPT</h3>
+<p id="output"></p>
+<button onclick="copyPrompt()">COPY PROMPT</button>
+<button onclick="downloadPrompt()">DOWNLOAD PROMPT</button>
+</div>
+</div>
+
+<script>
+let finalPrompt = "";
+
+function generatePrompt(){
+ const name=document.getElementById("name").value.trim();
+ const type=document.getElementById("type").value;
+ const appearance=document.getElementById("appearance").value;
+ const costume=document.getElementById("costume").value;
+ const background=document.getElementById("background").value;
+ const style=document.getElementById("style").value;
+
+ if(!name){
+  alert("Enter your character name first.");
+  return;
+ }
+
+ finalPrompt =
+ "Create an original fictional movie character named "+name+
+ ". Character type: "+type+
+ ". Appearance: "+appearance+
+ ". Costume: "+costume+
+ ". Environment: "+background+
+ ". Visual style: "+style+
+ ". Detailed natural facial features, realistic skin texture, "+
+ "professional cinematic lighting, dramatic film composition, "+
+ "high detail, professional movie production quality.";
+
+ document.getElementById("output").textContent=finalPrompt;
+ document.getElementById("result").style.display="block";
+}
+
+document.getElementById("upload").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("image/")){
+  alert("Please select an image.");
+  return;
+ }
+
+ const url=URL.createObjectURL(file);
+ const preview=document.getElementById("preview");
+ preview.innerHTML="";
+ const img=document.createElement("img");
+ img.src=url;
+ img.alt="Character reference preview";
+ preview.appendChild(img);
+});
+
+function copyPrompt(){
+ navigator.clipboard.writeText(finalPrompt)
+ .then(()=>alert("Prompt copied!"))
+ .catch(()=>alert("Please download your prompt instead."));
+}
+
+function downloadPrompt(){
+ const blob=new Blob([finalPrompt],{type:"text/plain"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="cinemaverse-image-prompt.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
