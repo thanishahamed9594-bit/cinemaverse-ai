@@ -1,111 +1,253 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CINEMAVERSE AI</title>
+<title>CINEMAVERSE AI - Your AI Movie Studio</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  background: #090910;
+  background: #080811;
   color: white;
   font-family: Arial, sans-serif;
 }
+
 header {
-  padding: 20px;
+  padding: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #292438;
+  border-bottom: 1px solid #342442;
+  flex-wrap: wrap;
+  gap: 12px;
 }
+
 .logo {
-  color: #b18aff;
-  font-size: 22px;
+  color: #bb91ff;
+  font-size: 21px;
   font-weight: 900;
 }
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 7px;
+  font-size: 13px;
+}
+
 .hero {
   text-align: center;
-  padding: 65px 20px 35px;
+  padding: 75px 18px 45px;
+  background: radial-gradient(ellipse at center, #27143f 0%, #080811 70%);
 }
+
 .hero h1 {
-  font-size: clamp(38px, 9vw, 72px);
+  font-size: clamp(38px, 9vw, 75px);
   margin: 15px 0;
+  line-height: 1.1;
 }
-.hero h1 span { color: #a875ff; }
-.hero p { color: #aaa6ba; }
+
+.hero h1 span {
+  color: #b78aff;
+}
+
+.hero p {
+  color: #c4b8d4;
+  line-height: 1.6;
+}
+
 .studio {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 25px;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 24px;
   background: #171523;
-  border: 1px solid #382b50;
+  border: 1px solid #493361;
   border-radius: 18px;
 }
-textarea, select {
+
+h2 {
+  color: #d3b5ff;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  color: #d8c8ed;
+}
+
+textarea, select, input {
   width: 100%;
-  padding: 15px;
-  margin: 10px 0 18px;
+  padding: 14px;
+  margin-top: 9px;
   background: #090910;
-  border: 1px solid #403650;
+  border: 1px solid #493361;
   border-radius: 10px;
   color: white;
+  font-size: 16px;
 }
-textarea { min-height: 120px; }
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
 button {
   width: 100%;
   padding: 16px;
-  border: 0;
+  margin-top: 16px;
+  border: none;
   border-radius: 10px;
-  background: linear-gradient(90deg,#7939df,#bd65ff);
+  background: linear-gradient(90deg,#7838d9,#bc67ff);
   color: white;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: bold;
+  cursor: pointer;
 }
+
+button:active {
+  opacity: 0.8;
+}
+
+.secondary {
+  background: #29213b;
+  border: 1px solid #7552a4;
+}
+
+#message {
+  color: #d2aaff;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  background: #0b0a13;
+  border: 1px solid #493361;
+  border-radius: 12px;
+}
+
 .tools {
-  max-width: 850px;
+  max-width: 950px;
   margin: 45px auto;
   padding: 20px;
 }
+
 .grid {
   display: grid;
   grid-template-columns: repeat(2,1fr);
   gap: 15px;
 }
+
 .tool {
   background: #171523;
-  border: 1px solid #382b50;
+  border: 1px solid #493361;
   border-radius: 14px;
-  padding: 22px;
+  padding: 20px;
 }
-.tool p { color: #aaa6ba; }
+
+.tool p {
+  color: #aaa6ba;
+  line-height: 1.5;
+}
+
+.character {
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 24px;
+  background: #171523;
+  border: 1px solid #493361;
+  border-radius: 18px;
+}
+
+#characterResult {
+  display: none;
+  padding: 15px;
+  background: #090910;
+  margin-top: 15px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
 footer {
   text-align: center;
   color: #888;
-  padding: 35px;
+  padding: 35px 15px;
+  border-top: 1px solid #342442;
+}
+
+@media(max-width:500px) {
+  header {
+    justify-content: center;
+  }
+
+  nav {
+    text-align: center;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio, .character {
+    margin: 15px;
+    padding: 18px;
+  }
 }
 </style>
 </head>
+
 <body>
 
 <header>
   <div class="logo">🎬 CINEMAVERSE AI</div>
-  <div>FREE STUDIO</div>
+
+  <nav>
+    <a href="#movie">Movie Studio</a>
+    <a href="#characters">Characters</a>
+    <a href="#tools">Features</a>
+  </nav>
 </header>
 
 <section class="hero">
-  <p>YOUR PERSONAL AI FILM STUDIO</p>
-  <h1>CREATE YOUR<br><span>OWN CINEMA</span></h1>
-  <p>Your imagination. Your characters. Your movie.</p>
+  <p>YOUR PERSONAL AI FILM PRODUCTION STUDIO</p>
+
+  <h1>
+    CREATE YOUR<br>
+    <span>OWN CINEMA</span>
+  </h1>
+
+  <p>
+    Your imagination. Your characters. Your movie.
+    <br>
+    Bring your cinematic universe to life.
+  </p>
 </section>
 
-<section class="studio">
-  <h2>🎥 Create a movie scene</h2>
-  <label for="prompt">Describe your cinematic scene</label>
-  <textarea id="prompt"
-  placeholder="A legendary hero enters a futuristic city..."></textarea>
+<!-- MOVIE GENERATOR -->
 
-  <label for="style">Choose your cinema style</label>
+<section class="studio" id="movie">
+
+  <h2>🎥 CREATE YOUR MOVIE</h2>
+
+  <label for="prompt">
+    Describe your cinematic scene
+  </label>
+
+  <textarea id="prompt"
+  placeholder="A powerful lion walking through a mysterious jungle..."></textarea>
+
+  <label for="style">
+    Choose your cinema style
+  </label>
+
   <select id="style">
     <option>Hollywood</option>
     <option>Bollywood</option>
@@ -116,64 +258,174 @@ footer {
     <option>Science Fiction</option>
   </select>
 
-  <button onclick="createMovie()">CREATE MY MOVIE</button>
-  <p id="message" style="color:#c6a5ff;text-align:center"></p>
+  <label for="duration">
+    Video duration preference
+  </label>
+
+  <select id="duration">
+    <option>5 seconds</option>
+    <option>10 seconds</option>
+    <option>15 seconds</option>
+  </select>
+
+  <button onclick="createMovie()">
+    🎬 CREATE MY MOVIE
+  </button>
+
+  <p id="message"></p>
+
+  <div class="result" id="movieResult">
+
+    <h3>YOUR CINEMATIC PROMPT</h3>
+
+    <textarea id="videoPrompt" readonly></textarea>
+
+    <button onclick="copyVideoPrompt()">
+      COPY VIDEO PROMPT
+    </button>
+
+    <button onclick="openVideoGenerator()">
+      OPEN AI VIDEO GENERATOR
+    </button>
+
+    <p style="color:#aaa;font-size:12px;">
+      Video generation happens through the external
+      generator. It is not yet directly integrated
+      into CINEMAVERSE AI.
+    </p>
+
+  </div>
+
 </section>
 
-<section class="tools">
-  <h2>YOUR AI FILM TOOLS</h2>
+<!-- CHARACTER CREATOR -->
+
+<section class="character" id="characters">
+
+  <h2>🦸 AI HERO & HEROINE CREATOR</h2>
+
+  <label for="characterName">
+    Character name
+  </label>
+
+  <input id="characterName"
+  placeholder="Example: ALEX TITAN">
+
+  <label for="characterType">
+    Character type
+  </label>
+
+  <select id="characterType">
+    <option>Male Hero</option>
+    <option>Female Heroine</option>
+    <option>Super Villain</option>
+    <option>Fantasy Warrior</option>
+    <option>Supporting Character</option>
+  </select>
+
+  <label for="appearance">
+    Face and appearance
+  </label>
+
+  <textarea id="appearance"
+  placeholder="Realistic face, expressive eyes, natural skin texture..."></textarea>
+
+  <label for="costume">
+    Costume
+  </label>
+
+  <input id="costume"
+  placeholder="Black and gold superhero armor">
+
+  <label for="hair">
+    Hairstyle
+  </label>
+
+  <input id="hair"
+  placeholder="Long black hair">
+
+  <button onclick="createCharacter()">
+    ✨ CREATE CHARACTER PROFILE
+  </button>
+
+  <div id="characterResult">
+
+    <h3>YOUR CHARACTER PROFILE</h3>
+
+    <p id="characterOutput"></p>
+
+    <button onclick="copyCharacter()">
+      COPY CHARACTER PROMPT
+    </button>
+
+  </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="tools" id="tools">
+
+  <h2>YOUR AI FILM PRODUCTION TOOLS</h2>
+
   <div class="grid">
+
     <div class="tool">
       <h3>🦸 Hero Creator</h3>
-      <p>Create your original movie heroes.</p>
+      <p>Create original cinematic heroes.</p>
     </div>
+
     <div class="tool">
       <h3>👸 Heroine Creator</h3>
-      <p>Design realistic movie characters.</p>
+      <p>Design original movie heroines.</p>
     </div>
+
     <div class="tool">
-      <h3>📖 AI Story Writer</h3>
-      <p>Turn ideas into movie stories.</p>
+      <h3>📖 Story Writer</h3>
+      <p>Prepare movie stories and scripts.</p>
     </div>
+
     <div class="tool">
       <h3>🎞️ Movie Studio</h3>
-      <p>Organize your cinematic scenes.</p>
+      <p>Prepare cinematic movie scenes.</p>
     </div>
+
+    <div class="tool">
+      <h3>🎨 Image Studio</h3>
+      <p>Prepare realistic character image prompts.</p>
+    </div>
+
+    <div class="tool">
+      <h3>🎤 Voice Studio</h3>
+      <p>Plan character dialogue and voice scripts.</p>
+    </div>
+
   </div>
+
 </section>
 
 <footer>
-  CINEMAVERSE AI © 2026
-  <p>Your imagination becomes cinema.</p>
+  <h3>🎬 CINEMAVERSE AI</h3>
+  YOUR IMAGINATION BECOMES CINEMA.
+  <p>© 2026 CINEMAVERSE AI</p>
 </footer>
 
 <script>
-function createMovie() {
-  const prompt = document.getElementById("prompt").value;
-  const style = document.getElementById("style").value;
-  const message = document.getElementById("message");
 
-  if (!prompt.trim()) {
-    message.textContent = "Please describe your movie scene!";
-    return;
-  }
+// MOVIE PROMPT GENERATOR
 
-  message.textContent =
-    "Your " + style + " movie idea is ready! AI video generation will be connected next.";
-}
-</script>
-
-</body>
-</html>
-<script>
 let moviePrompt = "";
 
 function createMovie() {
+
   const prompt =
     document.getElementById("prompt").value.trim();
 
   const style =
     document.getElementById("style").value;
+
+  const duration =
+    document.getElementById("duration").value;
 
   const message =
     document.getElementById("message");
@@ -188,62 +440,121 @@ function createMovie() {
     "Create a photorealistic cinematic " +
     style + " movie scene. " +
     prompt +
+    ". Duration preference: " + duration +
     ". Professional cinematography, realistic movement, " +
     "natural lighting, dramatic camera angles, " +
-    "detailed environment, Hollywood-quality visuals.";
+    "detailed environment, cinematic film quality.";
+
+  document.getElementById("videoPrompt").value =
+    moviePrompt;
+
+  document.getElementById("movieResult").style.display =
+    "block";
 
   message.textContent =
     "Your cinematic prompt is ready!";
 
-  document.getElementById("videoActions").style.display =
-    "block";
-
-  document.getElementById("videoPrompt").value =
-    moviePrompt;
 }
 
+// COPY MOVIE PROMPT
+
 function copyVideoPrompt() {
+
   const box =
     document.getElementById("videoPrompt");
 
   box.select();
 
   if (navigator.clipboard) {
+
     navigator.clipboard.writeText(moviePrompt)
-      .then(() => alert("Prompt copied successfully!"))
+      .then(() => alert("Movie prompt copied!"))
       .catch(() => {
         document.execCommand("copy");
-        alert("Copy attempted. You can paste your prompt.");
+        alert("Try pasting your prompt.");
       });
+
   } else {
+
     document.execCommand("copy");
     alert("Prompt copied!");
+
   }
 }
 
+// OPEN VIDEO GENERATOR
+
 function openVideoGenerator() {
+
   window.open(
     "https://wan2.video/",
     "_blank"
   );
+
 }
+
+// CHARACTER CREATOR
+
+let characterPrompt = "";
+
+function createCharacter() {
+
+  const name =
+    document.getElementById("characterName").value.trim();
+
+  const type =
+    document.getElementById("characterType").value;
+
+  const appearance =
+    document.getElementById("appearance").value;
+
+  const costume =
+    document.getElementById("costume").value;
+
+  const hair =
+    document.getElementById("hair").value;
+
+  if (!name) {
+    alert("Please enter a character name!");
+    return;
+  }
+
+  characterPrompt =
+    "Create an original fictional " + type +
+    " named " + name +
+    ". Appearance: " + appearance +
+    ". Costume: " + costume +
+    ". Hairstyle: " + hair +
+    ". Photorealistic facial features, natural skin texture, " +
+    "professional cinematic lighting, realistic movie character design.";
+
+  document.getElementById("characterOutput").textContent =
+    characterPrompt;
+
+  document.getElementById("characterResult").style.display =
+    "block";
+
+}
+
+// COPY CHARACTER PROMPT
+
+function copyCharacter() {
+
+  if (navigator.clipboard) {
+
+    navigator.clipboard.writeText(characterPrompt)
+      .then(() => alert("Character prompt copied!"))
+      .catch(() => alert("Please try again."));
+
+  } else {
+
+    alert(characterPrompt);
+
+  }
+
+}
+
 </script>
-<p id="message" style="color:#c6a5ff;text-align:center"></p>
 
-<div id="videoActions" style="display:none;margin-top:20px;">
-
-  <h3>🎬 Your Cinematic Prompt</h3>
-
-  <textarea id="videoPrompt" readonly
-  style="width:100%;height:150px;"></textarea>
-
-  <button onclick="copyVideoPrompt()">
-    COPY VIDEO PROMPT
-  </button>
-
-  <button onclick="openVideoGenerator()"
-  style="margin-top:12px;">
-    OPEN AI VIDEO GENERATOR
-  </button>
-
-</div>
+</body>
+</html>
