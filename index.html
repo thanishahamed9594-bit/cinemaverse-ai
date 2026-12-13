@@ -1,4 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMAVERSE AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090910;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #292438;
+}
+.logo {
+  color: #b18aff;
+  font-size: 22px;
+  font-weight: 900;
+}
+.hero {
+  text-align: center;
+  padding: 65px 20px 35px;
+}
+.hero h1 {
+  font-size: clamp(38px, 9vw, 72px);
+  margin: 15px 0;
+}
+.hero h1 span { color: #a875ff; }
+.hero p { color: #aaa6ba; }
+.studio {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #171523;
+  border: 1px solid #382b50;
+  border-radius: 18px;
+}
+textarea, select {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0 18px;
+  background: #090910;
+  border: 1px solid #403650;
+  border-radius: 10px;
+  color: white;
+}
+textarea { min-height: 120px; }
+button {
+  width: 100%;
+  padding: 16px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#7939df,#bd65ff);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+}
+.tools {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 20px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 15px;
+}
+.tool {
+  background: #171523;
+  border: 1px solid #382b50;
+  border-radius: 14px;
+  padding: 22px;
+}
+.tool p { color: #aaa6ba; }
+footer {
+  text-align: center;
+  color: #888;
+  padding: 35px;
+}
+</style>
+</head>
+<body>
 
+<header>
+  <div class="logo">🎬 CINEMAVERSE AI</div>
+  <div>FREE STUDIO</div>
+</header>
+
+<section class="hero">
+  <p>YOUR PERSONAL AI FILM STUDIO</p>
+  <h1>CREATE YOUR<br><span>OWN CINEMA</span></h1>
+  <p>Your imagination. Your characters. Your movie.</p>
+</section>
+
+<section class="studio">
+  <h2>🎥 Create a movie scene</h2>
+  <label for="prompt">Describe your cinematic scene</label>
+  <textarea id="prompt"
+  placeholder="A legendary hero enters a futuristic city..."></textarea>
+
+  <label for="style">Choose your cinema style</label>
+  <select id="style">
+    <option>Hollywood</option>
+    <option>Bollywood</option>
+    <option>Action</option>
+    <option>Romance</option>
+    <option>Horror</option>
+    <option>Fantasy</option>
+    <option>Science Fiction</option>
+  </select>
+
+  <button onclick="createMovie()">CREATE MY MOVIE</button>
+  <p id="message" style="color:#c6a5ff;text-align:center"></p>
+</section>
+
+<section class="tools">
+  <h2>YOUR AI FILM TOOLS</h2>
+  <div class="grid">
+    <div class="tool">
+      <h3>🦸 Hero Creator</h3>
+      <p>Create your original movie heroes.</p>
+    </div>
+    <div class="tool">
+      <h3>👸 Heroine Creator</h3>
+      <p>Design realistic movie characters.</p>
+    </div>
+    <div class="tool">
+      <h3>📖 AI Story Writer</h3>
+      <p>Turn ideas into movie stories.</p>
+    </div>
+    <div class="tool">
+      <h3>🎞️ Movie Studio</h3>
+      <p>Organize your cinematic scenes.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  CINEMAVERSE AI © 2026
+  <p>Your imagination becomes cinema.</p>
+</footer>
+
+<script>
+function createMovie() {
+  const prompt = document.getElementById("prompt").value;
+  const style = document.getElementById("style").value;
+  const message = document.getElementById("message");
+
+  if (!prompt.trim()) {
+    message.textContent = "Please describe your movie scene!";
+    return;
+  }
+
+  message.textContent =
+    "Your " + style + " movie idea is ready! AI video generation will be connected next.";
+}
+</script>
+
+</body>
+</html>
 <script>
 let moviePrompt = "";
 
